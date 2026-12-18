@@ -86,16 +86,11 @@
   var counter = document.createElement('p');
   counter.className = 'photo-lightbox-counter';
 
-  var hint = document.createElement('p');
-  hint.className = 'photo-lightbox-hint';
-  hint.textContent = 'Щипок или двойное нажатие — увеличить';
-
   overlay.appendChild(closeBtn);
   overlay.appendChild(prevBtn);
   overlay.appendChild(fullImg);
   overlay.appendChild(nextBtn);
   overlay.appendChild(counter);
-  overlay.appendChild(hint);
   document.body.appendChild(overlay);
 
   var current = 0;
