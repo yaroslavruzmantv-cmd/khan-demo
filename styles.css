@@ -1312,3 +1312,123 @@ h3 {
   .footer-compact .footer-grid,
   .footer-band .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* Просмотр фото на весь экран */
+.photo-zoomable {
+  cursor: zoom-in;
+}
+
+.photo-zoomable:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+body.photo-lightbox-open {
+  overflow: hidden;
+}
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 16px 48px;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.photo-lightbox[hidden] {
+  display: none;
+}
+
+.photo-lightbox-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #111111;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
+}
+
+.photo-lightbox-close,
+.photo-lightbox-nav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.photo-lightbox-close[hidden],
+.photo-lightbox-nav[hidden] {
+  display: none;
+}
+
+.photo-lightbox-close {
+  top: 12px;
+  right: 12px;
+  font-size: 32px;
+}
+
+.photo-lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 34px;
+}
+
+.photo-lightbox-prev { left: 12px; }
+.photo-lightbox-next { right: 12px; }
+
+.photo-lightbox-close:focus-visible,
+.photo-lightbox-nav:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .photo-lightbox-close:hover,
+  .photo-lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.photo-lightbox-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 600px) {
+  .photo-lightbox {
+    padding: 52px 8px 44px;
+  }
+  .photo-lightbox-nav {
+    width: 42px;
+    height: 42px;
+    font-size: 30px;
+  }
+  .photo-lightbox-prev { left: 6px; }
+  .photo-lightbox-next { right: 6px; }
+}
