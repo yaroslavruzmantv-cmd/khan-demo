@@ -874,6 +874,10 @@ h3 {
     padding: 15px 0;
   }
 
+  .contact-row:has(.contact-list) {
+    align-items: center;
+  }
+
   .contacts-card { padding: 6px 22px 8px; }
 
   .service-group { padding: 22px 22px; }
