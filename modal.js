@@ -119,6 +119,9 @@
   var lastTapX = 0;
   var lastTapY = 0;
   var lastTouchTime = 0;
+  var tapTimer = null;
+  var historyPushed = false;
+  var ignoreNextPop = false;
 
   function highRes(src) {
     return src.replace(/_656x340(\.(?:jpe?g|png|webp)(?:\?.*)?)$/i, '_1920x1080$1');
@@ -204,21 +207,52 @@
   function open(index, trigger) {
     lastFocus = trigger || document.activeElement;
     var wasHidden = overlay.hidden;
-    if (wasHidden) overlay.hidden = false;
+    if (wasHidden) {
+      overlay.hidden = false;
+      if (!historyPushed) {
+        try {
+          history.pushState({ photoLightbox: true }, '');
+          historyPushed = true;
+        } catch (e) {}
+      }
+    }
     document.body.classList.add('photo-lightbox-open');
     show(index);
     measureBase();
     if (wasHidden) overlay.focus({ preventScroll: true });
   }
 
-  function close() {
+  function close(fromHistory) {
     if (overlay.hidden) return;
+    if (tapTimer) {
+      clearTimeout(tapTimer);
+      tapTimer = null;
+    }
     overlay.hidden = true;
     document.body.classList.remove('photo-lightbox-open');
     resetZoom();
     fullImg.removeAttribute('src');
+    if (historyPushed) {
+      historyPushed = false;
+      if (!fromHistory) {
+        ignoreNextPop = true;
+        history.back();
+      }
+    }
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
+
+  window.addEventListener('popstate', function () {
+    if (ignoreNextPop) {
+      ignoreNextPop = false;
+      return;
+    }
+    if (!overlay.hidden) {
+      close(true);
+    } else {
+      historyPushed = false;
+    }
+  });
 
   figures.forEach(function (fig, index) {
     var img = imgs[index];
@@ -237,7 +271,7 @@
     });
   });
 
-  closeBtn.addEventListener('click', close);
+  closeBtn.addEventListener('click', function () { close(); });
   prevBtn.addEventListener('click', function () { show(current - 1); });
   nextBtn.addEventListener('click', function () { show(current + 1); });
 
@@ -345,6 +379,14 @@
       ty = dragStartTy + t.clientY - dragStartY;
       clampPan();
       applyTransform();
+    } else if (event.touches.length === 1 && touchStartX !== null) {
+      var tMove = event.touches[0];
+      if (Math.abs(tMove.clientX - touchStartX) > 12 || Math.abs(tMove.clientY - touchStartY) > 12) {
+        if (tapTimer) {
+          clearTimeout(tapTimer);
+          tapTimer = null;
+        }
+      }
     }
   }, { passive: false });
 
@@ -377,6 +419,10 @@
         Math.abs(t.clientX - lastTapX) < 40 && Math.abs(t.clientY - lastTapY) < 40;
       if (isDouble) {
         lastTapTime = 0;
+        if (tapTimer) {
+          clearTimeout(tapTimer);
+          tapTimer = null;
+        }
         if (scale > 1.01) {
           resetZoom();
         } else {
@@ -388,6 +434,16 @@
       lastTapTime = now;
       lastTapX = t.clientX;
       lastTapY = t.clientY;
+      var tapTarget = event.target;
+      var tapX = t.clientX;
+      if (tapTimer) clearTimeout(tapTimer);
+      tapTimer = setTimeout(function () {
+        tapTimer = null;
+        lastTapTime = 0;
+        if (overlay.hidden || scale > 1.01 || imgs.length < 2) return;
+        if (tapTarget !== fullImg) return;
+        show(tapX < overlay.clientWidth / 2 ? current - 1 : current + 1);
+      }, 320);
       return;
     }
 
