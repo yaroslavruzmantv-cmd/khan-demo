@@ -59,7 +59,9 @@ html { scroll-behavior: smooth; }
   filter: none;
 }
 
-.js [data-reveal]:hover { transition-delay: 0ms; }
+@media (hover: hover) {
+  .js [data-reveal]:hover { transition-delay: 0ms; }
+}
 
 /* Заметное появление шапки и героя при загрузке */
 @keyframes heroRise {
@@ -253,11 +255,18 @@ a { color: var(--accent-2); }
   transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.tab:hover,
 .tab:focus-visible {
   opacity: 1;
   color: var(--accent);
   border-bottom-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    opacity: 1;
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
 }
 
 .header-cta { margin-left: auto; }
@@ -358,7 +367,9 @@ h1 {
   color: var(--on-accent);
 }
 
-.btn-primary:hover { background: var(--accent-2); }
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--accent-2); }
+}
 
 .btn-secondary {
   background: var(--secondary-bg);
@@ -366,7 +377,9 @@ h1 {
   border-color: var(--accent);
 }
 
-.btn-secondary:hover { background: var(--bg); }
+@media (hover: hover) {
+  .btn-secondary:hover { background: var(--bg); }
+}
 
 .micro {
   margin: 12px 0 0;
@@ -427,7 +440,9 @@ h3 {
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.photo-grid figure:hover img { transform: scale(1.04); }
+@media (hover: hover) {
+  .photo-grid figure:hover img { transform: scale(1.04); }
+}
 
 /* Услуги и цены */
 .service-group {
@@ -439,9 +454,11 @@ h3 {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.service-group:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+@media (hover: hover) {
+  .service-group:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  }
 }
 
 .service-group:last-of-type { margin-bottom: 0; }
@@ -494,8 +511,11 @@ h3 {
   text-underline-offset: 2px;
 }
 
-.service-more:hover,
 .service-more:focus-visible { color: var(--accent); }
+
+@media (hover: hover) {
+  .service-more:hover { color: var(--accent); }
+}
 
 .service-full { display: none; }
 
@@ -536,8 +556,11 @@ h3 {
   cursor: pointer;
 }
 
-.service-modal-close:hover,
 .service-modal-close:focus-visible { color: var(--text); }
+
+@media (hover: hover) {
+  .service-modal-close:hover { color: var(--text); }
+}
 
 .service-modal-title {
   margin: 0 36px 8px 0;
@@ -614,9 +637,11 @@ h3 {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.review-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+@media (hover: hover) {
+  .review-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+  }
 }
 
 .review-grid .review-card:nth-child(2n) { --reveal-delay: 90ms; }
@@ -754,7 +779,9 @@ h3 {
   opacity: 0.86;
 }
 
-.footer-nav a:hover { opacity: 1; color: var(--footer-heading); }
+@media (hover: hover) {
+  .footer-nav a:hover { opacity: 1; color: var(--footer-heading); }
+}
 
 .footer-contact p { margin: 0 0 4px; }
 
@@ -798,9 +825,11 @@ h3 {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.demo-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .demo-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
 }
 
 .demo-card h3 { margin: 0 0 4px; color: var(--text); }
@@ -1151,7 +1180,9 @@ h3 {
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.photo-collage figure:hover img { transform: scale(1.04); }
+@media (hover: hover) {
+  .photo-collage figure:hover img { transform: scale(1.04); }
+}
 .photo-collage-main { grid-column: span 2; grid-row: span 2; }
 .photo-collage figure:nth-child(2) { grid-column: span 2; }
 
