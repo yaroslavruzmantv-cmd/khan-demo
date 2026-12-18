@@ -45,7 +45,7 @@
 })();
 
 // Просмотр фото: нажатие на снимок открывает его на весь экран.
-// На компьютере работают стрелки и колесо мыши, на телефоне — свайп, щипок и двойное нажатие.
+// На компьютере работают стрелки и колесо мыши, на телефоне — тап по половине снимка, щипок и двойное нажатие.
 (function () {
   var section = document.getElementById('photos');
   if (!section) return;
@@ -447,9 +447,6 @@
       return;
     }
 
-    if (scale <= 1.01 && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      show(dx < 0 ? current + 1 : current - 1);
-    }
   }, { passive: true });
 
   document.addEventListener('keydown', function (event) {
