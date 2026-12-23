@@ -675,6 +675,41 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+.contact-map {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-map-title {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+}
+
+.contact-map-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #e5dac4;
+}
+
+.contact-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+}
+
+.contact-map-route { margin-top: 14px; }
+
+@media (min-width: 640px) {
+  .contact-map-frame iframe { height: 360px; }
+}
+
 /* Подвал */
 .site-footer {
   margin-top: 24px;
